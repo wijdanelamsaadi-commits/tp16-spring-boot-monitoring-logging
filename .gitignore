@@ -1,0 +1,13 @@
+target/
+bin/
+.metadata/
+.settings/
+.classpath
+.project
+
+logs/
+*.log
+*.tmp
+
+.env
+application-local.properties
