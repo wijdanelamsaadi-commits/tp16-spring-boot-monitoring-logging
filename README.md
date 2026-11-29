@@ -76,11 +76,11 @@ Grafana est accessible sur:
 http://localhost:3000
 ```
 
-Identifiants locaux de demonstration:
-
-```text
-admin / admin
-```
+Le compte Grafana est `admin`. Définissez son mot de passe dans un fichier
+`.env` local à partir de [`.env.example`](.env.example) avant de lancer Compose.
+Choisissez un mot de passe unique. Pour une instance déjà initialisée, changez
+aussi le mot de passe dans Grafana, car cette variable sert à créer le compte
+administrateur lors de la première initialisation.
 
 ## How to run avec Maven
 
@@ -105,7 +105,15 @@ Construire le package Maven:
 mvn clean package
 ```
 
-Lancer la stack:
+Copier le fichier de configuration et renseigner le mot de passe Grafana:
+
+```bash
+cp .env.example .env
+```
+
+Sous PowerShell, utilisez `Copy-Item .env.example .env`.
+
+Lancer la stack après avoir enregistré un mot de passe dans `.env`:
 
 ```bash
 docker compose up --build
@@ -127,7 +135,7 @@ docker compose down
 
 ## Remarques importantes
 
-- Aucun secret prive n'est versionne.
-- Le mot de passe Grafana `admin/admin` est uniquement pour la demonstration locale du TP.
+- Le fichier `.env` est ignoré par Git. Gardez les identifiants locaux dans ce fichier.
+- Compose publie les trois ports sur `127.0.0.1` pour le laboratoire local. Les services continuent de communiquer sur le réseau Docker.
 - Le Dockerfile copie le JAR depuis `target/`; executer `mvn clean package` avant `docker compose up --build`.
 - Prometheus utilise le nom de service Docker `app` pour joindre l'application.
